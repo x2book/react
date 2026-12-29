@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; color: #1a1a1a; }
+.pr_nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 12px 20px; background: #111111; }
+.pr_days { display: flex; flex-wrap: wrap; gap: 4px; }
+.pr_link { padding: 6px 12px; border-radius: 4px; color: #fff; text-decoration: none; }
+.pr_link:hover { background: #333333; }
+.pr_link_on, .pr_link_on:hover { background: #ffe066; color: #1a1a1a; }
+.pr_path { margin: 0; padding: 8px 20px; border-bottom: 1px solid #dedede; font-family: Consolas, monospace; font-size: 14px; color: #5c5c5c; }
+.pr_stage { padding: 24px 20px; }
+.pr_error { margin: 0; padding: 16px; background: #ffe9e7; color: #a81c13; white-space: pre-wrap; }

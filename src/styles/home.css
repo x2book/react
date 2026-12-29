@@ -1,0 +1,20 @@
+.rs_hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; padding: 72px 40px; background: var(--pale); }
+.rs_hero_text { display: grid; gap: 16px; }
+.rs_plan { max-width: 1240px; padding: 56px 40px; }
+.rs_plan_grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 40px 28px; margin-top: 28px; }
+.rs_plan_grid h3 { padding-bottom: 10px; border-bottom: 3px solid var(--ink); }
+.rs_plan_list { margin: 0; padding: 0; list-style: none; }
+.rs_plan_day > * { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 0; border-bottom: 1px solid var(--line); color: var(--ink); line-height: 1.4; text-decoration: none; }
+.rs_plan_day a:hover { background: var(--yellow); }
+.rs_plan_tag { flex: none; width: 88px; color: var(--main); font-size: 14px; }
+.rs_plan_done { font-weight: 600; background: var(--yellow); }
+.rs_plan_day .rs_plan_soon, .rs_plan_soon .rs_plan_tag { color: var(--sub); }
+.rs_plan_note { padding-top: 10px; color: var(--sub); font-size: 15px; }
+.rs_tools { display: grid; gap: 14px; max-width: 760px; padding: 0 40px 80px; }
+.rs_check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.rs_check input { width: 20px; height: 20px; accent-color: var(--main); }
+.rs_file { position: relative; }
+.rs_file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.rs_file:focus-within { outline: 3px solid var(--main); outline-offset: 2px; }
+@media (max-width: 1100px) { .rs_hero { grid-template-columns: minmax(0, 1fr); gap: 28px; } }
+@media (max-width: 900px) { .rs_hero { padding: 40px 20px; } .rs_plan { padding: 40px 20px; } .rs_tools { padding: 0 20px 56px; } }

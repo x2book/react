@@ -1,0 +1,5 @@
+.product_list { display: flex; flex-wrap: wrap; gap: 16px; }
+.product_card { width: 200px; padding: 16px; border: 1px solid #c4c4c4; border-radius: 8px; }
+.product_card h2 { margin: 0; font-size: 20px; }
+.product_tag { display: inline-block; margin-bottom: 12px; padding: 2px 8px; background: #ffe066; font-size: 14px; }
+.product_card button { display: block; width: 100%; padding: 8px; font: inherit; }
