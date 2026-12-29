@@ -87,7 +87,7 @@ export default function DayPage({ lesson }) {
           <>
             <h2>Day {day} 학습을 끝냈습니다</h2>
             {lesson.cards.length > 0 && <p>오늘 외운 공식은 복습 카드에 들어갔습니다.</p>}
-            {getDay(day + 1) ? <a className="rs_btn rs_btn_yellow" href={`#day-${day + 1}`}>Day {day + 1}로 가기</a> : <p>다음 수업은 준비 중입니다.</p>}
+            {getDay(day + 1) ? <a className="rs_btn rs_btn_yellow" href={`#day-${day + 1}`}>Day {day + 1}로 가기</a> : <><p>30일을 모두 마쳤습니다. 이제 만들고 싶은 것을 직접 만들어 보세요.</p><a className="rs_btn rs_btn_yellow" href="#playground">연습장 열기</a></>}
           </>
         ) : (
           <>

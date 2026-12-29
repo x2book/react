@@ -8,8 +8,6 @@
 .rs_plan_day a:hover { background: var(--yellow); }
 .rs_plan_tag { flex: none; width: 88px; color: var(--main); font-size: 14px; }
 .rs_plan_done { font-weight: 600; background: var(--yellow); }
-.rs_plan_day .rs_plan_soon, .rs_plan_soon .rs_plan_tag { color: var(--sub); }
-.rs_plan_note { padding-top: 10px; color: var(--sub); font-size: 15px; }
 .rs_tools { display: grid; gap: 14px; max-width: 760px; padding: 0 40px 80px; }
 .rs_check { display: flex; align-items: center; gap: 10px; min-height: 44px; }
 .rs_check input { width: 20px; height: 20px; accent-color: var(--main); }

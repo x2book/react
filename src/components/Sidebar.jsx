@@ -1,18 +1,10 @@
 import { useState } from 'react'
-import { getDay, totalDays, weeks } from '../content/index.js'
+import { totalDays, weeks } from '../content/index.js'
 import { dueCards, isOpen, useProgress } from '../lib/progress.jsx'
 import Icon from './Icon.jsx'
 
 function DayLink({ day, title, isCurrent, onGo }) {
   const { progress } = useProgress()
-  if (!getDay(day)) {
-    return (
-      <li className="rs_side_day rs_side_soon">
-        <span className="rs_side_num">{day}</span>
-        {title}
-      </li>
-    )
-  }
   const isDone = Boolean(progress.done[day])
   const isLocked = !isOpen(progress, day)
   return (
@@ -48,11 +40,13 @@ export default function Sidebar({ current }) {
         <p className="rs_side_count">{totalDays}일 중 {doneCount}일 완료</p>
         <progress className="rs_side_bar" max={totalDays} value={doneCount} aria-label="전체 진도" />
         <a {...link('review')}>오늘 복습 {dueCount > 0 && <strong className="rs_side_due">{dueCount}장</strong>}</a>
+        <a {...link('playground')}>코드 연습장</a>
+        <a {...link('challenge')}>실전 문제</a>
         <a {...link('dictionary')}>문법 사전</a>
         <a {...link('setup')}>설치·배포 안내</a>
         {weeks.map((week, index) => (
           <section key={week.name} className="rs_side_week">
-            <h2 className="rs_side_title">{index + 1}주차 {week.title}{!getDay(week.from) && ' (준비 중)'}</h2>
+            <h2 className="rs_side_title">{index + 1}주차 {week.title}</h2>
             <ul className="rs_side_list">
               {week.titles.map((title, i) => (
                 <DayLink key={title} day={week.from + i} title={title} isCurrent={current === `day-${week.from + i}`} onGo={close} />

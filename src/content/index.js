@@ -12,18 +12,32 @@ import day11 from './day11.js'
 import day12 from './day12.js'
 import day13 from './day13.js'
 import day14 from './day14.js'
+import day15 from './day15.js'
+import day16 from './day16.js'
+import day17 from './day17.js'
+import day18 from './day18.js'
+import day19 from './day19.js'
+import day20 from './day20.js'
+import day21 from './day21.js'
+import day22 from './day22.js'
+import day23 from './day23.js'
+import day24 from './day24.js'
+import day25 from './day25.js'
+import day26 from './day26.js'
+import day27 from './day27.js'
+import day28 from './day28.js'
+import day29 from './day29.js'
+import day30 from './day30.js'
 
 // 새 일차를 추가하려면 dayNN.js를 만들고 이 배열에 넣습니다.
-export const days = [day01, day02, day03, day04, day05, day06, day07, day08, day09, day10, day11, day12, day13, day14]
+export const days = [
+  day01, day02, day03, day04, day05, day06, day07, day08, day09, day10, day11, day12, day13, day14,
+  day15, day16, day17, day18, day19, day20, day21, day22, day23, day24, day25, day26, day27, day28, day29, day30,
+]
 export const totalDays = 30
 export const getDay = (n) => days.find((d) => d.day === n)
 
-// 만든 일차는 수업 파일의 제목을 쓰고, 아직 없는 일차만 여기에 제목을 적습니다.
-const planned = {
-  15: '버튼 누르기 (onClick)', 16: '숫자 바꾸기 (useState)', 17: '켜고 끄기', 18: '입력창', 19: '목록에 추가하기', 20: '목록에서 지우기', 21: '연습: 할 일 앱',
-  22: '컴포넌트끼리 값 나누기', 23: '파일 나누기', 24: '처음 한 번 실행하기 (useEffect)', 25: '데이터 불러오기', 26: '로딩과 오류 보여 주기', 27: '내 훅 만들기', 28: '화면 바꾸기', 29: '연습: 쇼핑 앱 1', 30: '연습: 쇼핑 앱 2',
-}
-const titlesFrom = (from, to) => Array.from({ length: to - from + 1 }, (_, i) => getDay(from + i)?.title ?? planned[from + i])
+const titlesFrom = (from, to) => days.filter((d) => d.day >= from && d.day <= to).map((d) => d.title)
 
 export const weeks = [
   { name: 'Week1', title: '화면 그리기', from: 1, titles: titlesFrom(1, 7) },

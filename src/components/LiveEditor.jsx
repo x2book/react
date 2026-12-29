@@ -1,30 +1,33 @@
-import { Suspense, lazy, useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useDraft, useProgress } from '../lib/progress.jsx'
+import { toFiles } from '../lib/runCode.js'
+import { testApp } from '../lib/testApp.js'
+import { useRunning } from '../lib/useRunning.js'
+import FileEditor from './FileEditor.jsx'
 import Icon from './Icon.jsx'
+import OpenInPlayground from './OpenInPlayground.jsx'
 import RichText from './RichText.jsx'
 import RunView from './RunView.jsx'
 
-const CodeEditor = lazy(() => import('./CodeEditor.jsx'))
-
 function Mission({ day, index, live, onNext }) {
   const { dispatch } = useProgress()
-  const [code, setCode] = useDraft(`${day}.m${index}`, live.code)
-  const [running, setRunning] = useState(code)
-  const [message, setMessage] = useState(null)
+  const [draft, setDraft] = useDraft(`${day}.m${index}`, live.code)
+  const files = toFiles(draft)
+  const running = useRunning(files)
+  // 코드가 바뀌면 예전 결과는 보여 주지 않습니다.
+  const [report, setReport] = useState(null)
+  const message = report?.running === running ? report : null
+  const latest = useRef(null)
 
-  // 타자를 멈추면 실행합니다.
   useEffect(() => {
-    if (code === running) return undefined
-    const timer = setTimeout(() => {
-      setMessage(null)
-      setRunning(code)
-    }, 350)
-    return () => clearTimeout(timer)
-  }, [code, running])
+    latest.current = running
+    return () => { latest.current = null }
+  }, [running])
 
-  function check(root) {
-    const verdict = live.check({ root, code: running })
-    setMessage(verdict === true ? { ok: true, text: '해냈습니다.' } : { ok: false, text: verdict })
+  async function check() {
+    const verdict = await testApp(running, live.check)
+    if (latest.current !== running) return
+    setReport({ running, ok: verdict === true, text: verdict === true ? '해냈습니다.' : verdict })
     if (verdict === true) dispatch({ type: 'step', day, step: `m${index}` })
   }
 
@@ -32,18 +35,15 @@ function Mission({ day, index, live, onNext }) {
     <>
       <p className="rs_mission"><RichText text={live.mission} /></p>
       <div className="rs_live_grid">
-        <div className="rs_live_edit">
-          <Suspense fallback={<pre className="rs_live_wait">{code}</pre>}>
-            <CodeEditor value={code} onChange={setCode} />
-          </Suspense>
-        </div>
+        <FileEditor files={files} onChange={setDraft} />
         <RunView code={running} onRendered={check} />
       </div>
       <p className={message?.ok ? 'rs_result rs_result_ok' : 'rs_result'} aria-live="polite">{message?.text}</p>
       <div className="rs_row">
         {message?.ok && onNext && <button type="button" className="rs_btn rs_btn_main" onClick={onNext}>다음 미션</button>}
-        <button type="button" className="rs_btn" onClick={() => setCode(live.code)}>처음 코드로</button>
-        <button type="button" className="rs_btn" onClick={() => setCode(live.solution)}>정답 넣기</button>
+        <button type="button" className="rs_btn" onClick={() => setDraft(live.code)}>처음 코드로</button>
+        <button type="button" className="rs_btn" onClick={() => setDraft(live.solution)}>정답 넣기</button>
+        <OpenInPlayground code={files} />
       </div>
     </>
   )

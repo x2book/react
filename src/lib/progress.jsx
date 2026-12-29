@@ -13,7 +13,7 @@ const objectOr = (value) => (value && typeof value === 'object' && !Array.isArra
 // 처음 구성(버전 1)으로 공부한 진도를 새 구성의 같은 내용으로 옮깁니다. 설치 수업은 빠졌습니다.
 const oldDays = { 3: [1, 2, 3, 4], 4: [5, 6], 5: [8, 9], 6: [10, 11, 12], 7: [7, 13, 14] }
 const oldCards = {
-  d2_export: 'export_default', d3_brace: 'brace', d3_class: 'class_name', d3_fragment: 'fragment', d3_style: 'style',
+  d2_export: 'export_default', d2_import: 'import_file', d3_brace: 'brace', d3_class: 'class_name', d3_fragment: 'fragment', d3_style: 'style',
   d4_component: 'component', d4_receive: 'props_receive', d4_send: 'props_send', d5_ternary: 'ternary', d5_and: 'and', d5_zero: 'and_compare',
   d6_map: 'map', d6_key: 'key', d6_filter: 'filter', d7_children: 'children',
 }

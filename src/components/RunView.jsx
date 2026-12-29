@@ -1,5 +1,5 @@
-import { Component, useEffect, useMemo, useRef } from 'react'
-import { explainRuntime, runCode } from '../lib/runCode.js'
+import { Component, useEffect, useId, useMemo, useRef, useState } from 'react'
+import { explainRuntime, runCode, testing } from '../lib/runCode.js'
 
 class RunBoundary extends Component {
   state = { error: null }
@@ -14,25 +14,83 @@ class RunBoundary extends Component {
 // 화면이 그려진 뒤에 한 번 실행됩니다.
 function AfterRender({ children, onRendered }) {
   const latest = useRef(onRendered)
-  useEffect(() => latest.current?.(), [])
+  // 중괄호가 있어야 합니다. 없으면 돌려받은 값을 React가 뒷정리 함수로 여깁니다.
+  useEffect(() => {
+    latest.current?.()
+  }, [])
   return children
 }
 
-// 코드를 실행해 결과 화면을 보여 줍니다. 코드가 바뀌면 새로 시작합니다.
-export default function RunView({ code, onRendered }) {
-  const stage = useRef(null)
-  const { App, error } = useMemo(() => runCode(code), [code])
+function toText(value) {
+  if (typeof value === 'string') return value
+  try {
+    return JSON.stringify(value) ?? String(value)
+  } catch {
+    return String(value)
+  }
+}
+
+function Stage({ code, onRendered, onLog }) {
+  const id = `rs_run_${useId().replace(/\W/g, '')}`
+  const isTouched = useRef(false)
+  const [notice, setNotice] = useState('')
+  const [eventError, setEventError] = useState('')
+
+  // alert와 console.log는 화면을 그리는 중에도 불릴 수 있어 조금 뒤에 보여 줍니다.
+  const { App, css, error } = useMemo(() => {
+    const log = (type) => (...values) => queueMicrotask(() => onLog?.({ type, text: values.map(toText).join(' ') }))
+    return runCode(code, {
+      alert: (text) => queueMicrotask(() => setNotice(toText(text))),
+      console: { log: log('log'), info: log('log'), table: log('log'), warn: log('warn'), error: log('error') },
+    })
+  }, [code, onLog])
+
+  // 같은 요소를 계속 쓰면, 알림이나 콘솔이 바뀌어도 실행 중인 앱은 다시 그려지지 않습니다.
+  const app = useMemo(() => App && <App />, [App])
+
+  // 버튼을 눌렀을 때 난 오류는 화면 그리기 오류와 따로 잡아야 합니다.
+  useEffect(() => {
+    const show = (error) => testing.count === 0 && (isTouched.current || onLog) && setEventError(explainRuntime(error))
+    const onError = (event) => show(event.error ?? event.message)
+    const onRejection = (event) => show(event.reason)
+    window.addEventListener('error', onError)
+    window.addEventListener('unhandledrejection', onRejection)
+    return () => {
+      window.removeEventListener('error', onError)
+      window.removeEventListener('unhandledrejection', onRejection)
+    }
+  }, [onLog])
+
+  const touch = () => {
+    isTouched.current = true
+    setEventError('')
+  }
+
+  return (
+    <>
+      {notice && (
+        <div className="rs_notice" role="status">
+          <span>알림: {notice}</span>
+          <button type="button" className="rs_copy" onClick={() => setNotice('')}>닫기</button>
+        </div>
+      )}
+      <div id={id} className="rs_stage" onClickCapture={touch} onInputCapture={touch}>
+        {css && <style>{`#${id} { ${css} }`}</style>}
+        {error && <p className="rs_run_error">{error}</p>}
+        {app && <RunBoundary><AfterRender onRendered={onRendered}>{app}</AfterRender></RunBoundary>}
+      </div>
+      {eventError && <p className="rs_run_error rs_event_error">{eventError}</p>}
+    </>
+  )
+}
+
+// 코드를 실행해 결과 화면을 보여 줍니다. 코드나 runId가 바뀌면 새로 시작합니다.
+export default function RunView({ code, runId = 0, onRendered, onLog }) {
+  const stageKey = `${runId}${typeof code === 'string' ? code : JSON.stringify(code)}`
   return (
     <div className="rs_live_view">
       <p className="rs_live_label">화면</p>
-      <div ref={stage} className="rs_stage">
-        {error && <p className="rs_run_error">{error}</p>}
-        {App && (
-          <RunBoundary key={code}>
-            <AfterRender onRendered={onRendered && (() => onRendered(stage.current))}><App /></AfterRender>
-          </RunBoundary>
-        )}
-      </div>
+      <Stage key={stageKey} code={code} onRendered={onRendered} onLog={onLog} />
     </div>
   )
 }

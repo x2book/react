@@ -21,7 +21,6 @@
 .rs_side_day { display: flex; align-items: center; min-height: 38px; padding: 4px 8px; font-size: 16px; line-height: 1.4; }
 .rs_side_num { flex: none; width: 28px; }
 .rs_side_mark { display: inline-flex; margin-left: auto; padding-left: 8px; }
-.rs_side_soon { min-height: 32px; color: #a8a8a8; }
 .rs_page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; justify-items: start; max-width: 760px; padding: 56px 40px 80px; }
 .rs_page_wide { display: block; justify-items: normal; max-width: 1040px; }
 .rs_page_wide > * + * { margin-top: 20px; }
