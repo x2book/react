@@ -49,6 +49,7 @@ export default function Sidebar({ current }) {
         <progress className="rs_side_bar" max={totalDays} value={doneCount} aria-label="전체 진도" />
         <a {...link('review')}>오늘 복습 {dueCount > 0 && <strong className="rs_side_due">{dueCount}장</strong>}</a>
         <a {...link('dictionary')}>문법 사전</a>
+        <a {...link('setup')}>설치·배포 안내</a>
         {weeks.map((week, index) => (
           <section key={week.name} className="rs_side_week">
             <h2 className="rs_side_title">{index + 1}주차 {week.title}{!getDay(week.from) && ' (준비 중)'}</h2>

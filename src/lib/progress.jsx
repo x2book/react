@@ -6,18 +6,35 @@ const STORAGE_KEY = 'react30_progress'
 // 카드를 맞힐 때마다 다음 간격으로 넘어갑니다. 숫자만 바꾸면 복습 주기가 바뀝니다.
 export const INTERVALS = [1, 3, 7, 14]
 
-const empty = { version: 1, done: {}, steps: {}, todos: {}, cards: {}, drafts: {}, unlockAll: false }
+const empty = { version: 2, done: {}, steps: {}, cards: {}, drafts: {}, unlockAll: false }
+
+const objectOr = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : {})
+
+// 처음 구성(버전 1)으로 공부한 진도를 새 구성의 같은 내용으로 옮깁니다. 설치 수업은 빠졌습니다.
+const oldDays = { 3: [1, 2, 3, 4], 4: [5, 6], 5: [8, 9], 6: [10, 11, 12], 7: [7, 13, 14] }
+const oldCards = {
+  d2_export: 'export_default', d3_brace: 'brace', d3_class: 'class_name', d3_fragment: 'fragment', d3_style: 'style',
+  d4_component: 'component', d4_receive: 'props_receive', d4_send: 'props_send', d5_ternary: 'ternary', d5_and: 'and', d5_zero: 'and_compare',
+  d6_map: 'map', d6_key: 'key', d6_filter: 'filter', d7_children: 'children',
+}
+function fromVersion1(raw) {
+  const done = {}
+  for (const [day, date] of Object.entries(objectOr(raw.done))) for (const n of oldDays[day] ?? []) done[n] = date
+  const cards = {}
+  for (const [id, card] of Object.entries(objectOr(raw.cards))) if (oldCards[id]) cards[oldCards[id]] = card
+  return { ...empty, done, cards, unlockAll: raw.unlockAll }
+}
 
 // 저장된 값이 깨져 있어도 화면이 뜨도록 모양을 확인하고 채웁니다.
-export function cleanProgress(raw) {
-  if (!raw || typeof raw !== 'object' || raw.version !== 1) return null
-  const objectOr = (value) => (value && typeof value === 'object' && !Array.isArray(value) ? value : {})
+export function cleanProgress(saved) {
+  if (!saved || typeof saved !== 'object') return null
+  const raw = saved.version === 1 ? fromVersion1(saved) : saved
+  if (raw.version !== 2) return null
   const savedCards = Object.entries(objectOr(raw.cards)).filter(([id, card]) => cardById[id] && Number.isInteger(card?.box))
   return {
-    version: 1,
+    version: 2,
     done: objectOr(raw.done),
     steps: objectOr(raw.steps),
-    todos: objectOr(raw.todos),
     cards: Object.fromEntries(savedCards),
     drafts: objectOr(raw.drafts),
     unlockAll: raw.unlockAll === true,
@@ -36,10 +53,6 @@ function reducer(state, action) {
   switch (action.type) {
     case 'step':
       return { ...state, steps: { ...state.steps, [action.day]: { ...state.steps[action.day], [action.step]: true } } }
-    case 'todo': {
-      const list = { ...state.todos[action.day], [action.index]: action.checked }
-      return { ...state, todos: { ...state.todos, [action.day]: list } }
-    }
     case 'draft':
       return { ...state, drafts: { ...state.drafts, [action.key]: action.value } }
     case 'finish': {

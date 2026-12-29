@@ -1,4 +1,4 @@
-// 5일차: 조건에 따라 다르게 보여 주기
+// 실습 5: 조건에 따라 다르게 보여 주기
 import './App.css'
 
 function Product({ name, price, isSoldOut, isFreeShipping }) {

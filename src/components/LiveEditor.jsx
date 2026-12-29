@@ -1,78 +1,70 @@
-import { Component, Suspense, lazy, useEffect, useMemo, useRef, useState } from 'react'
+import { Suspense, lazy, useEffect, useState } from 'react'
 import { useDraft, useProgress } from '../lib/progress.jsx'
-import { explainRuntime, runCode } from '../lib/runCode.js'
+import Icon from './Icon.jsx'
 import RichText from './RichText.jsx'
+import RunView from './RunView.jsx'
 
 const CodeEditor = lazy(() => import('./CodeEditor.jsx'))
 
-class RunBoundary extends Component {
-  state = { error: null }
-  static getDerivedStateFromError(error) {
-    return { error }
-  }
-  render() {
-    return this.state.error ? <p className="rs_run_error">{explainRuntime(this.state.error)}</p> : this.props.children
-  }
-}
-
-// 그려진 뒤에 실행되어 미션 통과 여부를 확인합니다.
-function AfterRender({ children, onRendered }) {
-  const latest = useRef(onRendered)
-  useEffect(() => latest.current(), [])
-  return children
-}
-
-export default function LiveEditor({ day, live }) {
+function Mission({ day, index, live, onNext }) {
   const { dispatch } = useProgress()
-  const [code, setCode] = useDraft(`${day}.live`, live.code)
-  const [running, setRunning] = useState({ code, id: 0 })
+  const [code, setCode] = useDraft(`${day}.m${index}`, live.code)
+  const [running, setRunning] = useState(code)
   const [message, setMessage] = useState(null)
-  const stage = useRef(null)
 
   // 타자를 멈추면 실행합니다.
   useEffect(() => {
-    if (code === running.code) return undefined
+    if (code === running) return undefined
     const timer = setTimeout(() => {
       setMessage(null)
-      setRunning({ code, id: running.id + 1 })
+      setRunning(code)
     }, 350)
     return () => clearTimeout(timer)
   }, [code, running])
 
-  const { App, error } = useMemo(() => runCode(running.code), [running])
-
-  function check() {
-    const verdict = live.check({ root: stage.current, code: running.code })
-    setMessage(verdict === true ? { ok: true, text: '미션을 해냈습니다.' } : { ok: false, text: verdict })
-    if (verdict === true) dispatch({ type: 'step', day, step: 'live' })
+  function check(root) {
+    const verdict = live.check({ root, code: running })
+    setMessage(verdict === true ? { ok: true, text: '해냈습니다.' } : { ok: false, text: verdict })
+    if (verdict === true) dispatch({ type: 'step', day, step: `m${index}` })
   }
 
   return (
-    <div className="rs_live">
-      <p className="rs_mission"><strong>미션</strong> <RichText text={live.mission} /></p>
+    <>
+      <p className="rs_mission"><RichText text={live.mission} /></p>
       <div className="rs_live_grid">
         <div className="rs_live_edit">
           <Suspense fallback={<pre className="rs_live_wait">{code}</pre>}>
             <CodeEditor value={code} onChange={setCode} />
           </Suspense>
         </div>
-        <div className="rs_live_view">
-          <p className="rs_live_label">실행 결과</p>
-          <div ref={stage} className="rs_stage">
-            {error && <p className="rs_run_error">{error}</p>}
-            {App && (
-              <RunBoundary key={running.id}>
-                <AfterRender onRendered={check}><App /></AfterRender>
-              </RunBoundary>
-            )}
-          </div>
-        </div>
+        <RunView code={running} onRendered={check} />
       </div>
       <p className={message?.ok ? 'rs_result rs_result_ok' : 'rs_result'} aria-live="polite">{message?.text}</p>
       <div className="rs_row">
+        {message?.ok && onNext && <button type="button" className="rs_btn rs_btn_main" onClick={onNext}>다음 미션</button>}
         <button type="button" className="rs_btn" onClick={() => setCode(live.code)}>처음 코드로</button>
         <button type="button" className="rs_btn" onClick={() => setCode(live.solution)}>정답 넣기</button>
       </div>
+    </>
+  )
+}
+
+export default function LiveEditor({ day, missions }) {
+  const { progress } = useProgress()
+  const steps = progress.steps[day] ?? {}
+  const [index, setIndex] = useState(() => Math.max(0, missions.findIndex((_, i) => !steps[`m${i}`])))
+
+  return (
+    <div className="rs_live">
+      <div className="rs_row">
+        {missions.map((_, i) => (
+          <button key={i} type="button" className="rs_mission_tab" aria-pressed={i === index} onClick={() => setIndex(i)}>
+            {steps[`m${i}`] && <><Icon name="check" /><span className="rs_sr">완료</span></>}
+            미션 {i + 1}
+          </button>
+        ))}
+      </div>
+      <Mission key={index} day={day} index={index} live={missions[index]} onNext={index + 1 < missions.length ? () => setIndex(index + 1) : null} />
     </div>
   )
 }

@@ -7,6 +7,7 @@ import DictionaryPage from './pages/DictionaryPage.jsx'
 import HomePage from './pages/HomePage.jsx'
 import LockedPage from './pages/LockedPage.jsx'
 import ReviewPage from './pages/ReviewPage.jsx'
+import SetupPage from './pages/SetupPage.jsx'
 
 export default function App() {
   const hash = useHash()
@@ -17,6 +18,7 @@ export default function App() {
   let page = <HomePage />
   if (hash === 'review') page = <ReviewPage />
   if (hash === 'dictionary') page = <DictionaryPage />
+  if (hash === 'setup') page = <SetupPage />
   // key를 날짜로 주면 날짜가 바뀔 때 화면이 새로 시작됩니다.
   if (lesson) page = isOpen(progress, lesson.day) ? <DayPage key={lesson.day} lesson={lesson} /> : <LockedPage day={lesson.day} />
 

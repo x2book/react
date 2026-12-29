@@ -55,7 +55,7 @@ function Practice() {
         <div className="pr_days">
           {days.map((day) => (
             <a key={day} href={`#${day}-${view.mode}`} className={day === view.day ? 'pr_link pr_link_on' : 'pr_link'}>
-              {Number(day.slice(3))}일
+              실습 {Number(day.slice(3))}
             </a>
           ))}
         </div>

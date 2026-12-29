@@ -1,5 +1,5 @@
 const todos = [
-  { id: 1, text: '리액트 6일차 공부', done: true },
+  { id: 1, text: '리액트 공부', done: true },
   { id: 2, text: '점심 약속', done: false },
   { id: 3, text: '회의 자료 정리', done: false },
   { id: 4, text: '운동 가기', done: true },

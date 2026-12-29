@@ -12,7 +12,7 @@ const reactModule = { ...React, default: React, __esModule: true }
 function requireFor(name) {
   if (name === 'react') return reactModule
   if (name.endsWith('.css')) return {}
-  throw new Error(`이 연습 칸에서는 '${name}' 파일을 불러올 수 없습니다. 파일 나누기는 5단계 실습에서 해 보세요.`)
+  throw new Error(`이 연습 칸에서는 '${name}' 파일을 불러올 수 없습니다. 여기서는 react만 불러올 수 있습니다.`)
 }
 
 function explainSyntax(error) {
@@ -36,7 +36,7 @@ function compile(js) {
     script.remove()
     const run = window[slot]
     delete window[slot]
-    if (!run) throw new Error('이 브라우저에서는 코드를 실행할 수 없습니다. 5단계 실습에서 확인해 주세요.', { cause: error })
+    if (!run) throw new Error('이 브라우저에서는 코드를 실행할 수 없습니다. 크롬에서 열어 주세요.', { cause: error })
     return run
   }
 }

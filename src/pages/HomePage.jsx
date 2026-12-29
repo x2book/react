@@ -19,14 +19,14 @@ export default function HomePage() {
   const { progress } = useProgress()
   const lesson = nextDay(progress)
   const dueCount = dueCards(progress).length
-  const heroCard = lesson ? lesson.cards[0] : cardById.d6_map
+  const heroCard = lesson ? lesson.cards[0] : cardById.map
 
   return (
     <>
       <section className="rs_hero">
         <div className="rs_hero_text">
-          <h1>{lesson ? `Day ${lesson.day}, ${lesson.title}` : '1주차를 모두 끝냈습니다'}</h1>
-          <p>{lesson ? lesson.goal : '복습 카드로 외운 것을 유지하세요. 2주차는 준비 중입니다.'}</p>
+          <h1>{lesson ? `Day ${lesson.day}, ${lesson.title}` : '준비된 수업을 모두 끝냈습니다'}</h1>
+          <p>{lesson ? lesson.goal : '복습 카드로 외운 것을 유지하세요. 다음 수업은 준비 중입니다.'}</p>
           <div className="rs_row">
             {lesson && <a className="rs_btn rs_btn_main" href={`#day-${lesson.day}`}>Day {lesson.day} 시작하기</a>}
             {dueCount > 0 && <a className="rs_btn" href="#review">복습 카드 {dueCount}장 보기</a>}

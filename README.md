@@ -1,6 +1,6 @@
 # React 30일
 
-설치부터 배포까지, 하루 5단계로 익히는 리액트 학습 사이트입니다. 지금은 1주차(1~7일)가 들어 있습니다.
+하루에 한 가지만 배우는 쉬운 리액트 학습 사이트입니다. 수업은 브라우저에서 모두 할 수 있고, 지금은 1~14일차가 들어 있습니다.
 
 ## 실행하기
 
@@ -18,8 +18,6 @@ npm run dev
 | `npm run build` | 배포용 파일 만들기 (`dist`) |
 | `npm run lint` | 코드 검사 |
 
-1일차에서 만드는 `my-first-app`도 5173 주소를 씁니다. 학습 사이트와 함께 켜면 나중에 켠 쪽은 5174처럼 다음 번호로 열리니 터미널에 나온 주소를 확인하세요.
-
 ## 폴더
 
 ```
@@ -27,10 +25,10 @@ react-30days/
 ├─ src/
 │  ├─ content/     일차별 학습 내용 (day01.js ~)
 │  ├─ components/  화면 부품
-│  ├─ pages/       홈, 하루 학습, 복습, 문법 사전
+│  ├─ pages/       홈, 하루 학습, 복습, 문법 사전, 설치·배포 안내
 │  ├─ lib/         진도 저장, 복습 주기, 코드 실행, 답 비교
 │  └─ styles/      CSS
-├─ practice/       실습 시작 코드. 여기를 고칩니다
+├─ practice/       내 PC에서 하는 선택 실습 7개
 └─ answers/        정답 코드
 ```
 
@@ -41,7 +39,7 @@ GitHub에서 빈 저장소를 만든 뒤 실행합니다. 주소는 내 저장�
 ```
 git init -b main
 git add .
-git commit -m "React 30일 1주차"
+git commit -m "React 30일"
 git remote add origin https://github.com/아이디/react-30days.git
 git push -u origin main
 ```
@@ -53,8 +51,7 @@ git push -u origin main
 
 ## 일차 추가하기
 
-1. `src/content/day08.js`를 `day07.js`와 같은 모양으로 만듭니다.
-2. `src/content/index.js`의 `days` 배열에 넣고, `weeks`의 제목을 확인합니다.
-3. `practice/day08/App.jsx`와 `answers/day08/App.jsx`를 만듭니다.
+1. `src/content/day15.js`를 `day14.js`와 같은 모양으로 만듭니다.
+2. `src/content/index.js`의 `days` 배열에 넣습니다.
 
-외울 부분은 `⟦ ⟧`로 감쌉니다. 복습 주기는 `src/lib/progress.jsx`의 `INTERVALS`에서 바꿉니다.
+외울 부분과 빈칸은 `⟦ ⟧`로 감쌉니다. 복습 주기는 `src/lib/progress.jsx`의 `INTERVALS`에서 바꿉니다.

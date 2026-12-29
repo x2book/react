@@ -11,12 +11,12 @@ function normalize(code) {
     .trim()
 }
 
-export function compareCode(input, answer) {
+// skipParse: 여는 태그 하나처럼 그 자체로는 완성되지 않는 답에 씁니다.
+export function compareCode(input, answer, skipParse = false) {
   const mine = normalize(input)
   const right = normalize(answer)
   if (mine === right) {
-    const isCommand = answer.startsWith('npm')
-    return isCommand || canParse(input) ? { ok: true } : { ok: false, message: '글자는 맞지만 괄호나 태그가 덜 닫혔습니다.' }
+    return skipParse || canParse(input) ? { ok: true } : { ok: false, message: '글자는 맞지만 괄호나 태그가 덜 닫혔습니다.' }
   }
   let same = 0
   while (same < mine.length && mine[same] === right[same]) same += 1

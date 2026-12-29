@@ -1,4 +1,4 @@
-// 1일차: 글자를 바꾸고 저장(Ctrl + S)하면 화면이 바로 바뀝니다.
+// 실습 1: 글자를 바꾸고 저장(Ctrl + S)하면 화면이 바로 바뀝니다.
 
 export default function App() {
   return (

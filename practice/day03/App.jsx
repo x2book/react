@@ -1,4 +1,4 @@
-// 3일차: JSX로 소개 카드 만들기
+// 실습 3: JSX로 소개 카드 만들기
 import './App.css'
 
 export default function App() {
