@@ -1,6 +1,13 @@
-# React 30일
+# React 60일
 
-하루에 한 가지만 배우는 쉬운 리액트 학습 사이트입니다. 수업은 브라우저에서 모두 할 수 있고, 30일 수업, 코드 연습장, 자동 채점 실전 문제 8개가 들어 있습니다.
+하루에 한 가지만 배우는 쉬운 리액트 학습 사이트입니다. 수업은 브라우저에서 모두 할 수 있고, 기초 30일, 중급 30일, 코드 연습장, 자동 채점 실전 문제 16개가 들어 있습니다.
+
+| 과정 | 일차 | 주소 | 내용 |
+|---|---|---|---|
+| 기초 | Day 1~30 | `#basic` | 화면 그리기, 조건과 목록, useState, 데이터 불러오기, 쇼핑 앱 |
+| 중급 | Day 31~60 | `#middle` | 폼, 검색·정렬·페이지, 서버에 저장, useEffect와 useRef, useReducer, Context, 가계부 앱 |
+
+두 과정은 진도와 복습 카드를 함께 씁니다. 각 과정의 첫날은 언제나 열려 있습니다.
 
 ## 실행하기
 
@@ -26,7 +33,7 @@ react-30days/
 │  ├─ content/     일차별 학습 내용 (day01.js ~)
 │  ├─ components/  화면 부품
 │  ├─ pages/       홈, 하루 학습, 연습장, 실전 문제, 복습, 문법 사전, 설치·배포 안내
-│  ├─ lib/         진도 저장, 복습 주기, 코드 실행, 답 비교
+│  ├─ lib/         진도 저장, 복습 주기, 코드 실행, 채점, 연습용 서버와 저장소
 │  └─ styles/      CSS
 ├─ practice/       내 PC에서 하는 선택 실습 7개
 └─ answers/        정답 코드
@@ -51,7 +58,7 @@ git push -u origin main
 
 ## 일차 추가하기
 
-1. `src/content/day31.js`를 `day29.js`와 같은 모양으로 만듭니다.
-2. `src/content/index.js`의 `days` 배열에 넣습니다.
+1. `src/content/day61.js`를 `day45.js`와 같은 모양으로 만듭니다. 미션의 `hint`는 "힌트 보기"와 "힌트 복사"에 나옵니다.
+2. `src/content/index.js`의 `days` 배열에 넣고, `courses`에서 과정의 `to`와 주차 범위를 늘립니다.
 
-실전 문제는 `src/content/challenges.js`에 추가합니다. 외울 부분과 빈칸은 `⟦ ⟧`로 감쌉니다. 복습 주기는 `src/lib/progress.jsx`의 `INTERVALS`에서 바꿉니다.
+실전 문제는 기초는 `src/content/challenges.js`, 중급은 `src/content/challengesMiddle.js`에 추가합니다. 외울 부분과 빈칸은 `⟦ ⟧`로 감쌉니다. 복습 주기는 `src/lib/progress.jsx`의 `INTERVALS`에서 바꿉니다.
