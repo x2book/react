@@ -1,6 +1,7 @@
 .rs_hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 40px; padding: 72px 40px; background: var(--pale); }
 .rs_hero_text { display: grid; gap: 16px; }
 .rs_plan { max-width: 1240px; padding: 56px 40px; }
+.rs_plan > h2 { margin: 28px 0 8px; }
 .rs_plan_grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 40px 28px; margin-top: 28px; }
 .rs_plan_grid h3 { padding-bottom: 10px; border-bottom: 3px solid var(--ink); }
 .rs_plan_list { margin: 0; padding: 0; list-style: none; }

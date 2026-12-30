@@ -56,8 +56,17 @@
 .rs_word:hover { background: var(--pale); }
 .rs_word:disabled { border-color: var(--line); background: var(--pale); color: #767676; cursor: default; }
 .rs_hint { color: var(--sub); }
-.rs_mission_tab { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 4px 16px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); font-family: inherit; font-weight: 500; cursor: pointer; }
-.rs_mission_tab[aria-pressed='true'] { background: var(--main); color: #fff; }
+.rs_hint_row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.rs_hint_btn { min-height: 40px; padding: 4px 14px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 500; cursor: pointer; }
+.rs_hint_btn:hover { background: var(--pale); }
+.rs_live_hint { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.rs_inline_copy { border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; color: var(--ink); font-family: var(--mono); font-size: 0.92em; line-height: 1.6; text-align: left; overflow-wrap: anywhere; cursor: pointer; }
+.rs_mission .rs_inline_copy:hover { background: var(--pale); }
+.rs_inline_done { font-size: 14px; font-weight: 700; }
+.rs_challenge_group { margin-top: 20px; }
+.rs_challenge_group h2 { margin-bottom: 8px; font-size: 18px; }
+.rs_mission_tab { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 4px 16px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); font-family: inherit; font-weight: 500; text-decoration: none; cursor: pointer; }
+.rs_mission_tab[aria-pressed='true'], .rs_mission_tab[aria-current='true'] { background: var(--main); color: #fff; }
 .rs_stage p { margin: 6px 0; }
 .rs_stage ul { margin: 8px 0; padding-left: 22px; }
 .rs_stage .card { margin-bottom: 10px; padding: 12px 16px; border: 2px solid var(--ink); border-radius: 8px; }
@@ -71,7 +80,9 @@
 .rs_stage button { min-height: 40px; margin: 2px 4px 2px 0; padding: 6px 14px; border: 1.5px solid var(--ink); border-radius: 4px; background: #fff; color: var(--ink); font-family: inherit; cursor: pointer; }
 .rs_stage button:hover { background: var(--pale); }
 .rs_stage button:disabled { color: #767676; cursor: default; }
-.rs_stage input { max-width: 100%; min-height: 40px; margin: 2px 4px 2px 0; padding: 6px 10px; border: 1.5px solid var(--ink); border-radius: 4px; font-family: inherit; }
+.rs_stage input:not([type='checkbox']), .rs_stage select { max-width: 100%; min-height: 40px; margin: 2px 4px 2px 0; padding: 6px 10px; border: 1.5px solid var(--ink); border-radius: 4px; font-family: inherit; }
+.rs_stage select { background: #fff; color: var(--ink); }
+.rs_stage input[type='checkbox'] { width: 20px; height: 20px; margin: 0 6px 0 0; vertical-align: middle; accent-color: var(--main); }
 .rs_file_tabs { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; padding: 0 6px; border-bottom: 1px solid var(--line); }
 .rs_file_tab { min-height: 42px; padding: 4px 12px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink); font-family: var(--mono); font-size: 15px; cursor: pointer; }
 .rs_file_tab[aria-pressed='true'] { border-bottom-color: var(--ink); font-weight: 600; }

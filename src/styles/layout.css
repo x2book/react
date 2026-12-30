@@ -5,6 +5,10 @@
 .rs_brand { color: #fff; font-size: 24px; font-weight: 700; text-decoration: none; }
 .rs_side_toggle { display: none; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px; border: 0; background: none; color: #fff; font-family: inherit; font-weight: 500; }
 .rs_side_nav { padding: 0 12px 32px; }
+.rs_course_tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 4px 8px 14px; }
+.rs_course_tab { display: flex; align-items: center; justify-content: center; min-height: 44px; border: 1.5px solid #666666; border-radius: 4px; color: #fff; font-weight: 500; text-decoration: none; }
+.rs_course_tab:hover { background: var(--main_soft); }
+.rs_course_tab[aria-current='true'] { border-color: var(--yellow); background: var(--yellow); color: var(--ink); }
 .rs_side_count { padding: 0 8px; font-size: 15px; }
 .rs_side_bar { display: block; width: calc(100% - 16px); height: 8px; margin: 8px 8px 16px; border: 0; border-radius: 0; background: var(--main_soft); appearance: none; }
 .rs_side_bar::-webkit-progress-bar { background: var(--main_soft); }

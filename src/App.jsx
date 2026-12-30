@@ -1,6 +1,6 @@
 import Sidebar from './components/Sidebar.jsx'
-import { getDay } from './content/index.js'
-import { isOpen, useProgress } from './lib/progress.jsx'
+import { courseOf, courses, getDay } from './content/index.js'
+import { isOpen, nextDay, useProgress } from './lib/progress.jsx'
 import { useHash } from './lib/useHash.js'
 import ChallengePage from './pages/ChallengePage.jsx'
 import DayPage from './pages/DayPage.jsx'
@@ -17,7 +17,10 @@ export default function App() {
   const dayNumber = Number(/^day-(\d+)$/.exec(hash)?.[1])
   const lesson = getDay(dayNumber)
 
-  let page = <HomePage />
+  // #basic, #middle은 고른 과정을, 다른 화면은 지금 공부하는 과정을 보여 줍니다.
+  const course = courses.find((c) => c.id === hash) ?? courseOf(lesson?.day ?? nextDay(progress)?.day ?? 60)
+
+  let page = <HomePage key={course.id} course={course} />
   if (hash === 'review') page = <ReviewPage />
   if (hash === 'dictionary') page = <DictionaryPage />
   if (hash === 'playground') page = <PlaygroundPage />
@@ -28,7 +31,7 @@ export default function App() {
 
   return (
     <div className="rs_app">
-      <Sidebar current={hash} />
+      <Sidebar current={hash} course={course} />
       <main className="rs_main">{page}</main>
     </div>
   )
