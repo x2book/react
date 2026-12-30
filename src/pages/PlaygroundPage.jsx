@@ -82,7 +82,7 @@ export default function PlaygroundPage() {
       <div className="rs_row">
         <button type="button" className="rs_btn" onClick={() => { setLogs([]); setRunId(runId + 1) }}>처음부터 다시 실행</button>
       </div>
-      <p className="rs_hint">쓸 수 있는 것: react, 내가 만든 파일, CSS. 연습용 주소 /api/foods 와 /api/users 도 불러올 수 있습니다.</p>
+      <p className="rs_hint">쓸 수 있는 것: react, 내가 만든 파일, CSS, localStorage. 연습용 주소 /api/foods, /api/users, /api/products, /api/todos 도 불러올 수 있습니다.</p>
     </div>
   )
 }

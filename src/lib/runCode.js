@@ -3,13 +3,14 @@ import { Parser } from 'acorn'
 import jsx from 'acorn-jsx'
 import { transform } from 'sucrase'
 import { practiceFetch } from './practiceServer.js'
+import { makeStorage, makeTimers } from './sandbox.js'
 
 // 문법 검사는 acorn이, 실행용 변환은 sucrase가 맡습니다. sucrase는 태그 짝이 틀려도 넘어가기 때문입니다.
 const JsxParser = Parser.extend(jsx())
 const checkSyntax = (code) => JsxParser.parse(code, { ecmaVersion: 'latest', sourceType: 'module' })
 
 const reactModule = { ...React, default: React, __esModule: true }
-const params = ['require', 'module', 'exports', 'React', 'console', 'alert', 'fetch', '__loop']
+const params = ['require', 'module', 'exports', 'React', 'console', 'alert', 'fetch', '__loop', 'localStorage', 'setTimeout', 'setInterval', 'clearTimeout', 'clearInterval']
 
 // 자동 채점 중에 난 오류는 보이는 화면에 표시하지 않습니다.
 export const testing = { count: 0 }
@@ -41,6 +42,7 @@ export function explainRuntime(error) {
   if (/Element type is invalid|error #130/.test(text)) return '컴포넌트를 찾을 수 없습니다. import와 export default를 확인해 보세요.'
   if (/Objects are not valid|error #31\b/.test(text)) return '{ } 묶음은 그대로 보여 줄 수 없습니다. item.name처럼 하나를 꺼내서 써 보세요.'
   if (/Maximum update depth|error #185/.test(text)) return '값 바꾸기가 끝없이 반복됩니다. useEffect 끝에 []가 있는지 확인해 보세요.'
+  if (/is not valid JSON/.test(text)) return '저장하거나 받은 글자를 JSON으로 풀 수 없습니다. JSON.stringify로 넣었는지 확인해 보세요.'
   return text
 }
 
@@ -100,6 +102,9 @@ function makeRequire(files, env) {
   const loaded = {}
   const styles = []
   const loop = makeLoopCounter()
+  const storage = env.storage ?? makeStorage(true)
+  const timers = env.timers ?? makeTimers().api
+  const server = practiceFetch(env.delay, env.onRequest)
   const names = Object.keys(files)
   const isMany = names.length > 1
 
@@ -126,7 +131,7 @@ function makeRequire(files, env) {
       if (path.endsWith('.css')) return {}
       throw new Error(`'${target}' 파일을 찾을 수 없습니다. 파일 이름과 ./ 를 확인해 보세요.`)
     }
-    compile(js)(requireFrom, module, module.exports, React, env.console ?? console, env.alert ?? window.alert.bind(window), practiceFetch(env.delay), loop)
+    compile(js)(requireFrom, module, module.exports, React, env.console ?? console, env.alert ?? window.alert.bind(window), server, loop, storage, timers.setTimeout, timers.setInterval, timers.clearTimeout, timers.clearInterval)
     return module.exports
   }
   return { load, styles }

@@ -5,7 +5,7 @@ import LiveEditor from '../components/LiveEditor.jsx'
 import Quiz from '../components/Quiz.jsx'
 import RecallDeck from '../components/RecallDeck.jsx'
 import RingCard from '../components/RingCard.jsx'
-import { cardById, cards, getDay } from '../content/index.js'
+import { cardById, cards, courseOf, getDay } from '../content/index.js'
 import { dueCards, useProgress } from '../lib/progress.jsx'
 
 // 복습일이 된 카드를 먼저 보여 주고, 없으면 가장 최근에 배운 공식을 다시 물어봅니다.
@@ -16,6 +16,7 @@ function pickRecall(progress, day) {
 
 export default function DayPage({ lesson }) {
   const { day } = lesson
+  const course = courseOf(day)
   const { progress, dispatch } = useProgress()
   const [recallIds] = useState(() => pickRecall(progress, day))
   const steps = progress.steps[day] ?? {}
@@ -38,7 +39,7 @@ export default function DayPage({ lesson }) {
   return (
     <div className="rs_page rs_page_wide">
       <header className="rs_day_head">
-        <p className="rs_day_num">Day {day}</p>
+        <p className="rs_day_num">{course.name} Day {day}</p>
         <h1>{lesson.title}</h1>
         <p className="rs_day_goal">{lesson.goal}</p>
       </header>
@@ -69,6 +70,7 @@ export default function DayPage({ lesson }) {
             <div className="rs_ring_grid">{lesson.cards.map((card) => <RingCard key={card.id} card={card} />)}</div>
           </>
         )}
+        {lesson.docs && <p>공식 문서에서 더 보기: <a href={lesson.docs.url} target="_blank" rel="noreferrer">{lesson.docs.title}</a></p>}
       </section>
 
       <section id="rs_step_quiz" className="rs_step">
@@ -78,7 +80,7 @@ export default function DayPage({ lesson }) {
 
       <section id="rs_step_live" className="rs_step">
         <h2>고쳐 보기</h2>
-        <p>코드를 고치면 화면이 바로 바뀝니다. 망가져도 "처음 코드로"를 누르면 됩니다.</p>
+        <p>코드를 고치면 화면이 바로 바뀝니다. 망가져도 "처음 코드로"를 누르면 됩니다. 미션에서 밑줄 친 코드는 누르면 복사됩니다.</p>
         <LiveEditor day={day} missions={lesson.live} />
       </section>
 
@@ -87,7 +89,8 @@ export default function DayPage({ lesson }) {
           <>
             <h2>Day {day} 학습을 끝냈습니다</h2>
             {lesson.cards.length > 0 && <p>오늘 외운 공식은 복습 카드에 들어갔습니다.</p>}
-            {getDay(day + 1) ? <a className="rs_btn rs_btn_yellow" href={`#day-${day + 1}`}>Day {day + 1}로 가기</a> : <><p>30일을 모두 마쳤습니다. 이제 만들고 싶은 것을 직접 만들어 보세요.</p><a className="rs_btn rs_btn_yellow" href="#playground">연습장 열기</a></>}
+            {day === course.to && getDay(day + 1) && <p>{course.name} 30일을 모두 마쳤습니다. 이제 중급 30일이 이어집니다.</p>}
+            {getDay(day + 1) ? <a className="rs_btn rs_btn_yellow" href={`#day-${day + 1}`}>Day {day + 1}로 가기</a> : <><p>60일을 모두 마쳤습니다. 이제 만들고 싶은 것을 직접 만들어 보세요.</p><a className="rs_btn rs_btn_yellow" href="#playground">연습장 열기</a></>}
           </>
         ) : (
           <>

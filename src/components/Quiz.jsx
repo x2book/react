@@ -1,7 +1,8 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { compareCode } from '../lib/compareCode.js'
 import { useDraft, useProgress } from '../lib/progress.jsx'
 import { splitTokens } from '../lib/tokens.js'
+import CopyButton from './CopyButton.jsx'
 
 function Result({ result }) {
   return <p className={result?.ok ? 'rs_result rs_result_ok' : 'rs_result rs_result_no'} aria-live="polite">{result?.message}</p>
@@ -80,7 +81,20 @@ function LineQuiz({ day, quiz, isDone, onPass }) {
   const [draft, setDraft] = useDraft(`${day}.line`)
   const [result, setResult] = useState(isDone ? { ok: true, message: '맞힌 문제입니다.' } : null)
   const [isAnswerOpen, setAnswerOpen] = useState(false)
+  const inputRef = useRef(null)
   const id = `rs_line_${day}`
+
+  // 힌트를 입력칸에 넣고, 채울 첫 빈칸을 골라 둡니다. 바로 쓰면 그 자리가 바뀝니다.
+  function putHint() {
+    setDraft(quiz.hint)
+    setResult(null)
+    const start = quiz.hint.indexOf('_')
+    const length = /_+/.exec(quiz.hint)?.[0].length ?? 0
+    setTimeout(() => {
+      inputRef.current?.focus()
+      inputRef.current?.setSelectionRange(start, start + length)
+    })
+  }
 
   function submit(event) {
     event.preventDefault()
@@ -94,8 +108,14 @@ function LineQuiz({ day, quiz, isDone, onPass }) {
     <form className="rs_quiz" onSubmit={submit}>
       <h3>3. 한 줄 써 보기</h3>
       <p><label htmlFor={id}>{quiz.ask}</label></p>
-      <p className="rs_hint">힌트 <code>{quiz.hint}</code></p>
-      <input id={id} className="rs_quiz_code" type="text" autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false} value={draft} onChange={(event) => { setDraft(event.target.value); setResult(null) }} />
+      <div className="rs_hint_row">
+        <p className="rs_hint">힌트 <code>{quiz.hint}</code></p>
+        <div className="rs_row">
+          <CopyButton text={quiz.hint} label="힌트 복사" className="rs_hint_btn" />
+          <button type="button" className="rs_hint_btn" onClick={putHint}>입력칸에 넣기</button>
+        </div>
+      </div>
+      <input ref={inputRef} id={id} className="rs_quiz_code" type="text" autoCapitalize="off" autoComplete="off" autoCorrect="off" spellCheck={false} value={draft} onChange={(event) => { setDraft(event.target.value); setResult(null) }} />
       <div className="rs_row">
         <button type="submit" className="rs_btn rs_btn_main">확인</button>
         <button type="button" className="rs_btn" aria-expanded={isAnswerOpen} onClick={() => setAnswerOpen(!isAnswerOpen)}>{isAnswerOpen ? '정답 숨기기' : '정답 보기'}</button>

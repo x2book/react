@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { totalDays, weeks } from '../content/index.js'
-import { dueCards, isOpen, useProgress } from '../lib/progress.jsx'
+import { courses } from '../content/index.js'
+import { doneCount, dueCards, isOpen, useProgress } from '../lib/progress.jsx'
 import Icon from './Icon.jsx'
 
 function DayLink({ day, title, isCurrent, onGo }) {
@@ -19,10 +19,11 @@ function DayLink({ day, title, isCurrent, onGo }) {
   )
 }
 
-export default function Sidebar({ current }) {
+export default function Sidebar({ current, course }) {
   const { progress } = useProgress()
   const [isMenuOpen, setMenuOpen] = useState(false)
-  const doneCount = Object.keys(progress.done).length
+  const total = course.to - course.from + 1
+  const done = doneCount(progress, course)
   const dueCount = dueCards(progress).length
   const close = () => setMenuOpen(false)
   const link = (hash) => ({ href: `#${hash}`, onClick: close, className: 'rs_side_link rs_side_menu', 'aria-current': current === hash ? 'page' : undefined })
@@ -30,23 +31,26 @@ export default function Sidebar({ current }) {
   return (
     <aside className="rs_side">
       <div className="rs_side_top">
-        <a href="#home" onClick={close} className="rs_brand">React 30일</a>
+        <a href="#home" onClick={close} className="rs_brand">React 60일</a>
         <button type="button" className="rs_side_toggle" aria-expanded={isMenuOpen} aria-controls="rs_side_nav" onClick={() => setMenuOpen(!isMenuOpen)}>
           <Icon name="menu" />
           목차
         </button>
       </div>
       <nav id="rs_side_nav" className={isMenuOpen ? 'rs_side_nav rs_side_nav_open' : 'rs_side_nav'}>
-        <p className="rs_side_count">{totalDays}일 중 {doneCount}일 완료</p>
-        <progress className="rs_side_bar" max={totalDays} value={doneCount} aria-label="전체 진도" />
+        <div className="rs_course_tabs">
+          {courses.map((c) => <a key={c.id} href={`#${c.id}`} onClick={close} className="rs_course_tab" aria-current={c.id === course.id ? 'true' : undefined}>{c.name} 30일</a>)}
+        </div>
+        <p className="rs_side_count">{total}일 중 {done}일 완료</p>
+        <progress className="rs_side_bar" max={total} value={done} aria-label={`${course.name} 진도`} />
         <a {...link('review')}>오늘 복습 {dueCount > 0 && <strong className="rs_side_due">{dueCount}장</strong>}</a>
         <a {...link('playground')}>코드 연습장</a>
         <a {...link('challenge')}>실전 문제</a>
         <a {...link('dictionary')}>문법 사전</a>
         <a {...link('setup')}>설치·배포 안내</a>
-        {weeks.map((week, index) => (
+        {course.weeks.map((week) => (
           <section key={week.name} className="rs_side_week">
-            <h2 className="rs_side_title">{index + 1}주차 {week.title}</h2>
+            <h2 className="rs_side_title">{week.name} {week.title}</h2>
             <ul className="rs_side_list">
               {week.titles.map((title, i) => (
                 <DayLink key={title} day={week.from + i} title={title} isCurrent={current === `day-${week.from + i}`} onGo={close} />

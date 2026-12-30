@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useReducer } from 'react'
-import { cardById, days } from '../content/index.js'
+import { cardById, courses, days } from '../content/index.js'
 import { daysLater, todayKey } from './dates.js'
 
 const STORAGE_KEY = 'react30_progress'
@@ -104,6 +104,8 @@ export function useDraft(key, initial = '') {
   return [progress.drafts[key] ?? initial, setValue]
 }
 
-export const isOpen = (progress, day) => day === 1 || progress.unlockAll || Boolean(progress.done[day - 1])
+// 각 과정의 첫날은 언제나 열려 있습니다.
+export const isOpen = (progress, day) => courses.some((c) => c.from === day) || progress.unlockAll || Boolean(progress.done[day - 1])
 export const dueCards = (progress) => Object.keys(progress.cards).filter((id) => progress.cards[id].due && progress.cards[id].due <= todayKey())
-export const nextDay = (progress) => days.find((d) => !progress.done[d.day]) ?? null
+export const nextDay = (progress, course = { from: 1, to: days.length }) => days.find((d) => d.day >= course.from && d.day <= course.to && !progress.done[d.day]) ?? null
+export const doneCount = (progress, course) => days.filter((d) => d.day >= course.from && d.day <= course.to && progress.done[d.day]).length

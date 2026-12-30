@@ -3,6 +3,7 @@ import { useDraft, useProgress } from '../lib/progress.jsx'
 import { toFiles } from '../lib/runCode.js'
 import { testApp } from '../lib/testApp.js'
 import { useRunning } from '../lib/useRunning.js'
+import CopyButton from './CopyButton.jsx'
 import FileEditor from './FileEditor.jsx'
 import Icon from './Icon.jsx'
 import OpenInPlayground from './OpenInPlayground.jsx'
@@ -18,6 +19,7 @@ function Mission({ day, index, live, onNext }) {
   const [report, setReport] = useState(null)
   const message = report?.running === running ? report : null
   const latest = useRef(null)
+  const [isHintOpen, setHintOpen] = useState(false)
 
   useEffect(() => {
     latest.current = running
@@ -33,7 +35,16 @@ function Mission({ day, index, live, onNext }) {
 
   return (
     <>
-      <p className="rs_mission"><RichText text={live.mission} /></p>
+      <p className="rs_mission"><RichText text={live.mission} canCopy /></p>
+      {live.hint && (
+        <div className="rs_live_hint">
+          <div className="rs_row">
+            <button type="button" className="rs_hint_btn" aria-expanded={isHintOpen} onClick={() => setHintOpen(!isHintOpen)}>{isHintOpen ? '힌트 숨기기' : '힌트 보기'}</button>
+            <CopyButton text={live.hint} label="힌트 복사" className="rs_hint_btn" />
+          </div>
+          {isHintOpen && <pre className="rs_answer" tabIndex={0}>{live.hint}</pre>}
+        </div>
+      )}
       <div className="rs_live_grid">
         <FileEditor files={files} onChange={setDraft} />
         <RunView code={running} onRendered={check} />

@@ -1,5 +1,6 @@
 import { Component, useEffect, useId, useMemo, useRef, useState } from 'react'
 import { explainRuntime, runCode, testing } from '../lib/runCode.js'
+import { makeTimers } from '../lib/sandbox.js'
 
 class RunBoundary extends Component {
   state = { error: null }
@@ -36,14 +37,20 @@ function Stage({ code, onRendered, onLog }) {
   const [notice, setNotice] = useState('')
   const [eventError, setEventError] = useState('')
 
+  const [timers] = useState(() => makeTimers())
+
+  // 화면이 바뀌면 연습 코드가 켜 둔 타이머를 모두 끕니다.
+  useEffect(() => () => timers.stopAll(), [timers])
+
   // alert와 console.log는 화면을 그리는 중에도 불릴 수 있어 조금 뒤에 보여 줍니다.
   const { App, css, error } = useMemo(() => {
     const log = (type) => (...values) => queueMicrotask(() => onLog?.({ type, text: values.map(toText).join(' ') }))
     return runCode(code, {
       alert: (text) => queueMicrotask(() => setNotice(toText(text))),
       console: { log: log('log'), info: log('log'), table: log('log'), warn: log('warn'), error: log('error') },
+      timers: timers.api,
     })
-  }, [code, onLog])
+  }, [code, onLog, timers])
 
   // 같은 요소를 계속 쓰면, 알림이나 콘솔이 바뀌어도 실행 중인 앱은 다시 그려지지 않습니다.
   const app = useMemo(() => App && <App />, [App])
@@ -66,6 +73,13 @@ function Stage({ code, onRendered, onLog }) {
     setEventError('')
   }
 
+  // preventDefault가 빠진 폼은 학습 사이트 전체를 새로고침해 버리므로 막고 알려 줍니다.
+  function guardSubmit(event) {
+    if (event.defaultPrevented || event.target.getAttribute('action')?.startsWith('javascript:')) return
+    event.preventDefault()
+    setEventError('여기서 페이지가 새로고침됩니다. onSubmit 함수 맨 위에 e.preventDefault()를 써서 막아 주세요.')
+  }
+
   return (
     <>
       {notice && (
@@ -74,7 +88,7 @@ function Stage({ code, onRendered, onLog }) {
           <button type="button" className="rs_copy" onClick={() => setNotice('')}>닫기</button>
         </div>
       )}
-      <div id={id} className="rs_stage" onClickCapture={touch} onInputCapture={touch}>
+      <div id={id} className="rs_stage" onClickCapture={touch} onInputCapture={touch} onSubmit={guardSubmit}>
         {css && <style>{`#${id} { ${css} }`}</style>}
         {error && <p className="rs_run_error">{error}</p>}
         {app && <RunBoundary><AfterRender onRendered={onRendered}>{app}</AfterRender></RunBoundary>}

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 
-export default function CopyButton({ text, label = '복사' }) {
+export default function CopyButton({ text, label = '복사', className = 'rs_copy' }) {
   const [state, setState] = useState('')
   async function copy() {
     try {
@@ -12,7 +12,7 @@ export default function CopyButton({ text, label = '복사' }) {
     setTimeout(() => setState(''), 2000)
   }
   return (
-    <button type="button" className="rs_copy" onClick={copy}>
+    <button type="button" className={className} onClick={copy}>
       <span aria-live="polite">{state || label}</span>
     </button>
   )

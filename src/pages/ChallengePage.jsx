@@ -3,11 +3,15 @@ import FileEditor from '../components/FileEditor.jsx'
 import Icon from '../components/Icon.jsx'
 import RichText from '../components/RichText.jsx'
 import RunView from '../components/RunView.jsx'
-import { challenges } from '../content/challenges.js'
+import { challenges as basicChallenges } from '../content/challenges.js'
+import { middleChallenges } from '../content/challengesMiddle.js'
 import { useDraft, useProgress } from '../lib/progress.jsx'
 import { toFiles } from '../lib/runCode.js'
 import { testApp } from '../lib/testApp.js'
 import { useRunning } from '../lib/useRunning.js'
+
+const groups = [{ name: '기초', items: basicChallenges }, { name: '중급', items: middleChallenges }]
+const challenges = groups.flatMap((group) => group.items)
 
 function Challenge({ item, onNext }) {
   const { dispatch } = useProgress()
@@ -74,14 +78,22 @@ export default function ChallengePage() {
     <div className="rs_page rs_page_wide rs_play">
       <h1>실전 문제</h1>
       <p>힌트 없이 직접 짜 보고 채점합니다. 채점기가 버튼을 누르고 글자를 써 보며 확인합니다.</p>
-      <div className="rs_row">
-        {challenges.map((item, i) => (
-          <button key={item.id} type="button" className="rs_mission_tab" aria-pressed={i === index} onClick={() => setIndex(i)}>
-            {solved[item.id] && <><Icon name="check" /><span className="rs_sr">해결</span></>}
-            {i + 1}. {item.title}
-          </button>
-        ))}
-      </div>
+      {groups.map((group) => (
+        <section key={group.name} className="rs_challenge_group">
+          <h2>{group.name}</h2>
+          <div className="rs_row">
+            {group.items.map((item) => {
+              const i = challenges.indexOf(item)
+              return (
+                <button key={item.id} type="button" className="rs_mission_tab" aria-pressed={i === index} onClick={() => setIndex(i)}>
+                  {solved[item.id] && <><Icon name="check" /><span className="rs_sr">해결</span></>}
+                  {i + 1}. {item.title}
+                </button>
+              )
+            })}
+          </div>
+        </section>
+      ))}
       <p className="rs_hint">Day {challenges[index].day}까지 배우면 풀 수 있습니다.</p>
       <Challenge key={challenges[index].id} item={challenges[index]} onNext={index + 1 < challenges.length ? () => setIndex(index + 1) : null} />
     </div>
